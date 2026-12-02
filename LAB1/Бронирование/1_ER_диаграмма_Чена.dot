@@ -1,0 +1,103 @@
+graph ER {
+  layout=neato;
+  splines=line;
+  outputorder=edgesfirst;
+  bgcolor=white;
+  node [fontname="DejaVu Sans", fontsize=12, style=filled, fillcolor=white, color=black];
+  edge [fontname="DejaVu Sans", fontsize=12, labeldistance=1.7, labelfontsize=12];
+
+  // ===== СУЩНОСТИ =====
+  node [shape=box, width=1.9, height=0.55, fixedsize=true];
+  Client  [label="Клиент",        pos="0,0!"];
+  Book    [label="Бронирование",  pos="300,0!"];
+  Venue   [label="Заведение",     pos="900,0!"];
+  Staff   [label="Сотрудник",     pos="1200,0!"];
+  Review  [label="Отзыв",         pos="450,-330!"];
+
+  // ===== СЛАБЫЕ СУЩНОСТИ =====
+  node [peripheries=2, width=2.0];
+  Table   [label="Столик",        pos="600,0!"];
+  Sched   [label="Расписание",    pos="1150,-330!"];
+
+  // ===== СВЯЗИ =====
+  node [shape=diamond, peripheries=1, width=1.8, height=0.95, fontsize=11];
+  r_make   [label="Оформляет",   pos="150,0!"];
+  r_res    [label="Резервирует", pos="450,0!"];
+  r_emp    [label="Включает",    pos="1050,0!"];
+  r_write  [label="Пишет",       pos="100,-200!"];
+  r_recv   [label="Получает",    pos="900,-210!"];
+  r_book   [label="Принимает",   pos="620,-170!"];
+
+  // идентифицирующие связи слабых сущностей
+  node [peripheries=2, width=1.95, height=1.05];
+  r_has    [label="Имеет",       pos="750,0!"];
+  r_work   [label="Работает по", pos="1050,-180!"];
+
+  // ===== АТРИБУТЫ =====
+  node [shape=ellipse, peripheries=1, width=1.15, height=0.5, fontsize=11];
+  c_id    [label=<<U>ID</U>>,          pos="-110,95!"];
+  c_fio   [label="ФИО",                pos="-30,150!"];
+  c_tel   [label="Телефон",            pos="60,150!"];
+  b_num   [label=<<U>Номер</U>>,       pos="195,110!"];
+  b_dt    [label="Дата и время",       pos="270,160!"];
+  b_g     [label="Гостей",             pos="360,160!"];
+  b_st    [label="Статус",             pos="430,115!"];
+  t_num   [label=<<I>Номер</I>>,       pos="555,110!"];
+  t_seats [label="Вместимость",        pos="660,110!"];
+  v_id    [label=<<U>ID</U>>,          pos="770,105!"];
+  v_name  [label="Название",           pos="835,155!"];
+  v_addr  [label="Адрес",              pos="912,162!"];
+  v_cuis  [label="Тип кухни",          pos="1060,100!"];
+  v_chk   [label="Средний чек",        pos="1030,168!"];
+  s_id    [label=<<U>ID</U>>,          pos="1150,110!"];
+  s_fio   [label="ФИО",                pos="1215,150!"];
+  s_role  [label="Роль",               pos="1310,100!"];
+  r_id    [label=<<U>ID</U>>,          pos="320,-400!"];
+  r_mark  [label="Оценка",             pos="415,-445!"];
+  r_text  [label="Текст",              pos="520,-445!"];
+  r_st    [label="Статус",             pos="610,-405!"];
+  sc_day  [label=<<I>День недели</I>>, pos="1030,-410!"];
+  sc_open [label="Открытие",           pos="1160,-430!"];
+  sc_cls  [label="Закрытие",           pos="1285,-390!"];
+
+  // необязательные (пустые) атрибуты — двойной овал
+  node [peripheries=2, width=1.35, height=0.62];
+  c_mail  [label="Email",   pos="-130,-80!"];
+  b_pre   [label="Аванс",   pos="300,-110!"];
+  v_rate  [label="Рейтинг", pos="790,-105!"];
+
+  // ===== рёбра атрибутов =====
+  Client -- c_id; Client -- c_fio; Client -- c_tel; Client -- c_mail;
+  Book -- b_num; Book -- b_dt; Book -- b_g; Book -- b_st; Book -- b_pre;
+  Table -- t_num; Table -- t_seats;
+  Venue -- v_id; Venue -- v_name; Venue -- v_addr; Venue -- v_cuis; Venue -- v_chk; Venue -- v_rate;
+  Staff -- s_id; Staff -- s_fio; Staff -- s_role;
+  Review -- r_id; Review -- r_mark; Review -- r_text; Review -- r_st;
+  Sched -- sc_day; Sched -- sc_open; Sched -- sc_cls;
+
+  // ===== рёбра связей =====
+  // двойная линия = обязательная связь, одинарная = опциональная
+  Client  -- r_make   [taillabel="1", labelangle=30];
+  r_make  -- Book     [headlabel="N", labelangle=-30, color="black:black"];
+
+  Book    -- r_res    [taillabel="N", labelangle=30];
+  r_res   -- Table    [headlabel="1", labelangle=-30];
+
+  Venue   -- r_has    [taillabel="1", labelangle=30, color="black:black"];
+  r_has   -- Table    [headlabel="N", labelangle=-30, color="black:black"];
+
+  Venue   -- r_emp    [taillabel="1", labelangle=30, color="black:black"];
+  r_emp   -- Staff    [headlabel="N", labelangle=-30, color="black:black"];
+
+  Venue   -- r_work   [taillabel="1", labelangle=30, color="black:black"];
+  r_work  -- Sched    [headlabel="N", labelangle=-30, color="black:black"];
+
+  Client  -- r_write  [taillabel="1", labelangle=30];
+  r_write -- Review   [headlabel="N", labelangle=-30, color="black:black"];
+
+  Venue   -- r_recv   [taillabel="1", labelangle=30];
+  r_recv  -- Review   [headlabel="N", labelangle=-30, color="black:black"];
+
+  Venue   -- r_book   [taillabel="1", labelangle=30];
+  r_book  -- Book     [headlabel="N", labelangle=-30, color="black:black"];
+}

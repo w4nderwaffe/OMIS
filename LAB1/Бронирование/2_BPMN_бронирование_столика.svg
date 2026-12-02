@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2300 1330" width="2300" height="1330" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+  <path d="M0,0 L10,4 L0,8 z" fill="#000"/></marker>
+<marker id="oarr" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto">
+  <path d="M0,0 L11,4.5 L0,9 z" fill="#fff" stroke="#000" stroke-width="1"/></marker>
+<marker id="ocirc" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto">
+  <circle cx="4.5" cy="4.5" r="3.4" fill="#fff" stroke="#000" stroke-width="1"/></marker>
+</defs>
+<rect x="180" y="10" width="1980" height="75" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="210" y1="10" x2="210" y2="85" stroke="#000" stroke-width="2"/>
+<text x="1185.0" y="52.8" font-size="15" text-anchor="middle" >Клиент</text>
+<rect x="180" y="120" width="1980" height="1070" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="210" y1="120" x2="210" y2="1190" stroke="#000" stroke-width="2"/>
+<text x="199" y="660.0" font-size="14" text-anchor="middle" transform="rotate(-90 199 660.0)">Платформа бронирования столиков</text>
+<rect x="210" y="120" width="1950" height="190" fill="none" stroke="#000" stroke-width="1.5"/>
+<line x1="248" y1="120" x2="248" y2="310" stroke="#000" stroke-width="1.5"/>
+<text x="225" y="215.0" font-size="12.5" text-anchor="middle" transform="rotate(-90 225 215.0)">Подсистема поиска</text>
+<text x="241" y="215.0" font-size="12.5" text-anchor="middle" transform="rotate(-90 241 215.0)">и выбора заведений</text>
+<rect x="210" y="310" width="1950" height="360" fill="none" stroke="#000" stroke-width="1.5"/>
+<line x1="248" y1="310" x2="248" y2="670" stroke="#000" stroke-width="1.5"/>
+<text x="225" y="490.0" font-size="12.5" text-anchor="middle" transform="rotate(-90 225 490.0)">Подсистема</text>
+<text x="241" y="490.0" font-size="12.5" text-anchor="middle" transform="rotate(-90 241 490.0)">бронирования</text>
+<rect x="210" y="670" width="1950" height="320" fill="none" stroke="#000" stroke-width="1.5"/>
+<line x1="248" y1="670" x2="248" y2="990" stroke="#000" stroke-width="1.5"/>
+<text x="225" y="830.0" font-size="12.5" text-anchor="middle" transform="rotate(-90 225 830.0)">Подсистема управления</text>
+<text x="241" y="830.0" font-size="12.5" text-anchor="middle" transform="rotate(-90 241 830.0)">заведениями</text>
+<rect x="210" y="990" width="1950" height="200" fill="none" stroke="#000" stroke-width="1.5"/>
+<line x1="248" y1="990" x2="248" y2="1190" stroke="#000" stroke-width="1.5"/>
+<text x="225" y="1090.0" font-size="12.5" text-anchor="middle" transform="rotate(-90 225 1090.0)">Подсистема аналитики</text>
+<text x="241" y="1090.0" font-size="12.5" text-anchor="middle" transform="rotate(-90 241 1090.0)">и отчётности</text>
+<rect x="180" y="1240" width="1980" height="75" fill="none" stroke="#000" stroke-width="2"/>
+<line x1="210" y1="1240" x2="210" y2="1315" stroke="#000" stroke-width="2"/>
+<text x="1185.0" y="1282.8" font-size="15" text-anchor="middle" >Платёжная система</text>
+<polyline points="336.0,215.0 390.0,215.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="545.0,215.0 600.0,215.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="755.0,215.0 782.5,215.0 782.5,390.0 810.0,390.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="985.0,390.0 1040.0,390.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="1090.0,390.0 1140.0,390.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1115.0" y="385.2" font-size="12" text-anchor="middle" >да</text>
+<polyline points="1065.0,415.0 1065.0,500.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1085.0" y="455.7" font-size="12" text-anchor="middle" >нет</text>
+<polyline points="1145.0,540.0 1210.0,540.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="1295.0,390.0 1350.0,390.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="1400.0,390.0 1660.0,390.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1530.0" y="385.2" font-size="12" text-anchor="middle" >нет</text>
+<polyline points="1375.0,415.0 1375.0,510.0 1450.0,510.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1395.0" y="460.7" font-size="12" text-anchor="middle" >да</text>
+<polyline points="1605.0,510.0 1632.5,510.0 1632.5,390.0 1660.0,390.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="1685.0,415.0 1685.0,700.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="1815.0,740.0 1870.0,740.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="1920.0,740.0 1960.0,740.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1940.0" y="735.2" font-size="12" text-anchor="middle" >да</text>
+<polyline points="1895.0,765.0 1895.0,850.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1915.0" y="805.7" font-size="12" text-anchor="middle" >нет</text>
+<polyline points="2037.5,780.0 2037.5,850.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="1915.0,890.0 1960.0,890.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="2037.5,930.0 2037.5,1050.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="1960.0,1090.0 1826.0,1090.0" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="318.0,85.0 318.0,197.0" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#ocirc)" marker-end="url(#oarr)"/>
+<text x="326.0" y="158.8" font-size="11" text-anchor="start" fill="#333">город, кухня, фильтры</text>
+<polyline points="897.5,85.0 897.5,350.0" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#ocirc)" marker-end="url(#oarr)"/>
+<text x="905.5" y="235.3" font-size="11" text-anchor="start" fill="#333">дата, время, гостей</text>
+<polyline points="990.0,540.0 997.5,540.0 997.5,85.0" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#ocirc)" marker-end="url(#oarr)"/>
+<text x="998.0" y="534.9" font-size="11" text-anchor="start" fill="#333">другое время</text>
+<polyline points="1450.0,510.0 1492.5,510.0 1492.5,1240.0" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#ocirc)" marker-end="url(#oarr)"/>
+<text x="1458.0" y="504.9" font-size="11" text-anchor="start" fill="#333">сумма аванса</text>
+<polyline points="1562.5,1240.0 1562.5,510.0 1605.0,510.0" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#ocirc)" marker-end="url(#oarr)"/>
+<text x="1570.5" y="892.9" font-size="11" text-anchor="start" fill="#333">подтверждение оплаты</text>
+<circle cx="318.0" cy="215.0" r="18.0" fill="#fff" stroke="#000" stroke-width="1.8"/>
+<rect x="312.0" y="210.5" width="12" height="9" fill="none" stroke="#000" stroke-width="1.3"/>
+<path d="M312.0,210.5 L318.0,217.5 L324.0,210.5" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="318.0" y="245.7" font-size="12" text-anchor="middle" >Запрос</text>
+<text x="318.0" y="260.7" font-size="12" text-anchor="middle" >на поиск</text>
+<rect x="390" y="175" width="155" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="467.5" y="215.7" font-size="12" text-anchor="middle" >Найти заведения</text>
+<text x="467.5" y="230.7" font-size="12" text-anchor="middle" >по фильтрам</text>
+<rect x="600" y="175" width="155" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="677.5" y="215.7" font-size="12" text-anchor="middle" >Показать карточку</text>
+<text x="677.5" y="230.7" font-size="12" text-anchor="middle" >заведения</text>
+<rect x="810" y="350" width="175" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="897.5" y="390.7" font-size="12" text-anchor="middle" >Проверить доступность</text>
+<text x="897.5" y="405.7" font-size="12" text-anchor="middle" >столиков</text>
+<polygon points="1065.0,365.0 1090.0,390.0 1065.0,415.0 1040.0,390.0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M1056.0,381.0 L1074.0,399.0 M1074.0,381.0 L1056.0,399.0" stroke="#000" stroke-width="2"/>
+<text x="1065.0" y="337.7" font-size="12" text-anchor="middle" >Есть свободные</text>
+<text x="1065.0" y="352.7" font-size="12" text-anchor="middle" >столики?</text>
+<rect x="990" y="500" width="155" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="996.0" y="508.0" width="14" height="10" fill="none" stroke="#000" stroke-width="1.3"/>
+<path d="M996.0,508.0 L1003.0,516.0 L1010.0,508.0" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="1067.5" y="542.7" font-size="12" text-anchor="middle" >Предложить другое</text>
+<text x="1067.5" y="557.7" font-size="12" text-anchor="middle" >время</text>
+<circle cx="1228.0" cy="540.0" r="18.0" fill="#fff" stroke="#000" stroke-width="4"/>
+<text x="1228.0" y="570.7" font-size="12" text-anchor="middle" >Бронирование</text>
+<text x="1228.0" y="585.7" font-size="12" text-anchor="middle" >не оформлено</text>
+<rect x="1140" y="350" width="155" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1217.5" y="390.7" font-size="12" text-anchor="middle" >Оформить заявку</text>
+<text x="1217.5" y="405.7" font-size="12" text-anchor="middle" >на бронирование</text>
+<polygon points="1375.0,365.0 1400.0,390.0 1375.0,415.0 1350.0,390.0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M1366.0,381.0 L1384.0,399.0 M1384.0,381.0 L1366.0,399.0" stroke="#000" stroke-width="2"/>
+<text x="1375.0" y="345.2" font-size="12" text-anchor="middle" >Требуется аванс?</text>
+<rect x="1450" y="470" width="155" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<circle cx="1463" cy="483" r="7" fill="none" stroke="#000" stroke-width="1.3"/>
+<circle cx="1463" cy="483" r="3" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="1527.5" y="520.2" font-size="12" text-anchor="middle" >Принять аванс</text>
+<polygon points="1685.0,365.0 1710.0,390.0 1685.0,415.0 1660.0,390.0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M1676.0,381.0 L1694.0,399.0 M1694.0,381.0 L1676.0,399.0" stroke="#000" stroke-width="2"/>
+<rect x="1640" y="700" width="175" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1727.5" y="740.7" font-size="12" text-anchor="middle" >Рассмотреть заявку</text>
+<text x="1727.5" y="755.7" font-size="12" text-anchor="middle" >администратором</text>
+<polygon points="1895.0,715.0 1920.0,740.0 1895.0,765.0 1870.0,740.0" fill="#fff" stroke="#000" stroke-width="2"/>
+<path d="M1886.0,731.0 L1904.0,749.0 M1904.0,731.0 L1886.0,749.0" stroke="#000" stroke-width="2"/>
+<text x="1895.0" y="687.7" font-size="12" text-anchor="middle" >Заявка</text>
+<text x="1895.0" y="702.7" font-size="12" text-anchor="middle" >подтверждена?</text>
+<rect x="1760" y="850" width="155" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="1837.5" y="890.7" font-size="12" text-anchor="middle" >Отклонить</text>
+<text x="1837.5" y="905.7" font-size="12" text-anchor="middle" >с указанием причины</text>
+<rect x="1960" y="700" width="155" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="2037.5" y="740.7" font-size="12" text-anchor="middle" >Закрепить столик</text>
+<text x="2037.5" y="755.7" font-size="12" text-anchor="middle" >за клиентом</text>
+<rect x="1960" y="850" width="155" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="1966.0" y="858.0" width="14" height="10" fill="none" stroke="#000" stroke-width="1.3"/>
+<path d="M1966.0,858.0 L1973.0,866.0 L1980.0,858.0" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="2037.5" y="892.7" font-size="12" text-anchor="middle" >Уведомить клиента</text>
+<text x="2037.5" y="907.7" font-size="12" text-anchor="middle" >о решении</text>
+<rect x="1960" y="1050" width="155" height="80" rx="9" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="2037.5" y="1090.7" font-size="12" text-anchor="middle" >Учесть бронирование</text>
+<text x="2037.5" y="1105.7" font-size="12" text-anchor="middle" >в статистике</text>
+<circle cx="1808.0" cy="1090.0" r="18.0" fill="#fff" stroke="#000" stroke-width="4"/>
+<text x="1808.0" y="1120.7" font-size="12" text-anchor="middle" >Заявка</text>
+<text x="1808.0" y="1135.7" font-size="12" text-anchor="middle" >обработана</text>
+</svg>

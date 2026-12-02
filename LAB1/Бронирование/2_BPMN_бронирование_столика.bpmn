@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="Collab_1">
+    <bpmn:participant id="Pool_Top" name="Клиент" />
+    <bpmn:participant id="Pool_Sys" name="Платформа бронирования столиков" processRef="Process_1" />
+    <bpmn:participant id="Pool_Bottom" name="Платёжная система" />
+    <bpmn:messageFlow id="m1" name="город, кухня, фильтры" sourceRef="Pool_Top" targetRef="Start" />
+    <bpmn:messageFlow id="m2" name="дата, время, гостей" sourceRef="Pool_Top" targetRef="Avail" />
+    <bpmn:messageFlow id="m3" name="другое время" sourceRef="Alt" targetRef="Pool_Top" />
+    <bpmn:messageFlow id="m4" name="сумма аванса" sourceRef="Pay" targetRef="Pool_Bottom" />
+    <bpmn:messageFlow id="m5" name="подтверждение оплаты" sourceRef="Pool_Bottom" targetRef="Pay" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="L_Search" name="Подсистема поиска и выбора заведений">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Search</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Card</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_Book" name="Подсистема бронирования">
+        <bpmn:flowNodeRef>Avail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GwFree</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Alt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndNo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Create</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GwPre</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Pay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GwJ1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_Mgmt" name="Подсистема управления заведениями">
+        <bpmn:flowNodeRef>Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GwConf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fix</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notify</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_An" name="Подсистема аналитики и отчётности">
+        <bpmn:flowNodeRef>Stat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+      <bpmn:startEvent id="Start" name="Запрос на поиск">
+        <bpmn:outgoing>f1</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="md_Start" />
+      </bpmn:startEvent>
+      <bpmn:task id="Search" name="Найти заведения по фильтрам">
+        <bpmn:incoming>f1</bpmn:incoming>
+        <bpmn:outgoing>f2</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="Card" name="Показать карточку заведения">
+        <bpmn:incoming>f2</bpmn:incoming>
+        <bpmn:outgoing>f3</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="Avail" name="Проверить доступность столиков">
+        <bpmn:incoming>f3</bpmn:incoming>
+        <bpmn:outgoing>f4</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:exclusiveGateway id="GwFree" name="Есть свободные столики?">
+        <bpmn:incoming>f4</bpmn:incoming>
+        <bpmn:outgoing>f5</bpmn:outgoing>
+        <bpmn:outgoing>f6</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:sendTask id="Alt" name="Предложить другое время">
+        <bpmn:incoming>f6</bpmn:incoming>
+        <bpmn:outgoing>f7</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:endEvent id="EndNo" name="Бронирование не оформлено">
+        <bpmn:incoming>f7</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:task id="Create" name="Оформить заявку на бронирование">
+        <bpmn:incoming>f5</bpmn:incoming>
+        <bpmn:outgoing>f8</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:exclusiveGateway id="GwPre" name="Требуется аванс?">
+        <bpmn:incoming>f8</bpmn:incoming>
+        <bpmn:outgoing>f9</bpmn:outgoing>
+        <bpmn:outgoing>f10</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:serviceTask id="Pay" name="Принять аванс">
+        <bpmn:incoming>f10</bpmn:incoming>
+        <bpmn:outgoing>f11</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:exclusiveGateway id="GwJ1">
+        <bpmn:incoming>f9</bpmn:incoming>
+        <bpmn:incoming>f11</bpmn:incoming>
+        <bpmn:outgoing>f12</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:task id="Review" name="Рассмотреть заявку администратором">
+        <bpmn:incoming>f12</bpmn:incoming>
+        <bpmn:outgoing>f13</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:exclusiveGateway id="GwConf" name="Заявка подтверждена?">
+        <bpmn:incoming>f13</bpmn:incoming>
+        <bpmn:outgoing>f14</bpmn:outgoing>
+        <bpmn:outgoing>f15</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:task id="Reject" name="Отклонить с указанием причины">
+        <bpmn:incoming>f15</bpmn:incoming>
+        <bpmn:outgoing>f17</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="Fix" name="Закрепить столик за клиентом">
+        <bpmn:incoming>f14</bpmn:incoming>
+        <bpmn:outgoing>f16</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:sendTask id="Notify" name="Уведомить клиента о решении">
+        <bpmn:incoming>f16</bpmn:incoming>
+        <bpmn:incoming>f17</bpmn:incoming>
+        <bpmn:outgoing>f18</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:task id="Stat" name="Учесть бронирование в статистике">
+        <bpmn:incoming>f18</bpmn:incoming>
+        <bpmn:outgoing>f19</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="End" name="Заявка обработана">
+        <bpmn:incoming>f19</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="f1" sourceRef="Start" targetRef="Search" />
+      <bpmn:sequenceFlow id="f2" sourceRef="Search" targetRef="Card" />
+      <bpmn:sequenceFlow id="f3" sourceRef="Card" targetRef="Avail" />
+      <bpmn:sequenceFlow id="f4" sourceRef="Avail" targetRef="GwFree" />
+      <bpmn:sequenceFlow id="f5" name="да" sourceRef="GwFree" targetRef="Create" />
+      <bpmn:sequenceFlow id="f6" name="нет" sourceRef="GwFree" targetRef="Alt" />
+      <bpmn:sequenceFlow id="f7" sourceRef="Alt" targetRef="EndNo" />
+      <bpmn:sequenceFlow id="f8" sourceRef="Create" targetRef="GwPre" />
+      <bpmn:sequenceFlow id="f9" name="нет" sourceRef="GwPre" targetRef="GwJ1" />
+      <bpmn:sequenceFlow id="f10" name="да" sourceRef="GwPre" targetRef="Pay" />
+      <bpmn:sequenceFlow id="f11" sourceRef="Pay" targetRef="GwJ1" />
+      <bpmn:sequenceFlow id="f12" sourceRef="GwJ1" targetRef="Review" />
+      <bpmn:sequenceFlow id="f13" sourceRef="Review" targetRef="GwConf" />
+      <bpmn:sequenceFlow id="f14" name="да" sourceRef="GwConf" targetRef="Fix" />
+      <bpmn:sequenceFlow id="f15" name="нет" sourceRef="GwConf" targetRef="Reject" />
+      <bpmn:sequenceFlow id="f16" sourceRef="Fix" targetRef="Notify" />
+      <bpmn:sequenceFlow id="f17" sourceRef="Reject" targetRef="Notify" />
+      <bpmn:sequenceFlow id="f18" sourceRef="Notify" targetRef="Stat" />
+      <bpmn:sequenceFlow id="f19" sourceRef="Stat" targetRef="End" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="D_1">
+    <bpmndi:BPMNPlane id="P_1" bpmnElement="Collab_1">
+      <bpmndi:BPMNShape id="Pool_Top_di" bpmnElement="Pool_Top" isHorizontal="true">
+        <dc:Bounds x="180" y="10" width="1980" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_Sys_di" bpmnElement="Pool_Sys" isHorizontal="true">
+        <dc:Bounds x="180" y="120" width="1980" height="1070" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_Search_di" bpmnElement="L_Search" isHorizontal="true">
+        <dc:Bounds x="210" y="120" width="1950" height="190" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_Book_di" bpmnElement="L_Book" isHorizontal="true">
+        <dc:Bounds x="210" y="310" width="1950" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_Mgmt_di" bpmnElement="L_Mgmt" isHorizontal="true">
+        <dc:Bounds x="210" y="670" width="1950" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_An_di" bpmnElement="L_An" isHorizontal="true">
+        <dc:Bounds x="210" y="990" width="1950" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_Bottom_di" bpmnElement="Pool_Bottom" isHorizontal="true">
+        <dc:Bounds x="180" y="1240" width="1980" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="300" y="197" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Search_di" bpmnElement="Search">
+        <dc:Bounds x="390" y="175" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Card_di" bpmnElement="Card">
+        <dc:Bounds x="600" y="175" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Avail_di" bpmnElement="Avail">
+        <dc:Bounds x="810" y="350" width="175" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwFree_di" bpmnElement="GwFree">
+        <dc:Bounds x="1040" y="365" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Alt_di" bpmnElement="Alt">
+        <dc:Bounds x="990" y="500" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndNo_di" bpmnElement="EndNo">
+        <dc:Bounds x="1210" y="522" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Create_di" bpmnElement="Create">
+        <dc:Bounds x="1140" y="350" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwPre_di" bpmnElement="GwPre">
+        <dc:Bounds x="1350" y="365" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pay_di" bpmnElement="Pay">
+        <dc:Bounds x="1450" y="470" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwJ1_di" bpmnElement="GwJ1">
+        <dc:Bounds x="1660" y="365" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Review_di" bpmnElement="Review">
+        <dc:Bounds x="1640" y="700" width="175" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwConf_di" bpmnElement="GwConf">
+        <dc:Bounds x="1870" y="715" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reject_di" bpmnElement="Reject">
+        <dc:Bounds x="1760" y="850" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fix_di" bpmnElement="Fix">
+        <dc:Bounds x="1960" y="700" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Notify_di" bpmnElement="Notify">
+        <dc:Bounds x="1960" y="850" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stat_di" bpmnElement="Stat">
+        <dc:Bounds x="1960" y="1050" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="1790" y="1072" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="336" y="215" />
+        <di:waypoint x="390" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="545" y="215" />
+        <di:waypoint x="600" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="755" y="215" />
+        <di:waypoint x="782" y="215" />
+        <di:waypoint x="782" y="390" />
+        <di:waypoint x="810" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="985" y="390" />
+        <di:waypoint x="1040" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="1090" y="390" />
+        <di:waypoint x="1140" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="1065" y="415" />
+        <di:waypoint x="1065" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="1145" y="540" />
+        <di:waypoint x="1210" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="1295" y="390" />
+        <di:waypoint x="1350" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="1400" y="390" />
+        <di:waypoint x="1660" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="1375" y="415" />
+        <di:waypoint x="1375" y="510" />
+        <di:waypoint x="1450" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1605" y="510" />
+        <di:waypoint x="1632" y="510" />
+        <di:waypoint x="1632" y="390" />
+        <di:waypoint x="1660" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="1685" y="415" />
+        <di:waypoint x="1685" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="1815" y="740" />
+        <di:waypoint x="1870" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="1920" y="740" />
+        <di:waypoint x="1960" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <di:waypoint x="1895" y="765" />
+        <di:waypoint x="1895" y="850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="2037" y="780" />
+        <di:waypoint x="2037" y="850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
+        <di:waypoint x="1915" y="890" />
+        <di:waypoint x="1960" y="890" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
+        <di:waypoint x="2037" y="930" />
+        <di:waypoint x="2037" y="1050" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f19_di" bpmnElement="f19">
+        <di:waypoint x="1960" y="1090" />
+        <di:waypoint x="1826" y="1090" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m1_di" bpmnElement="m1">
+        <di:waypoint x="318" y="85" />
+        <di:waypoint x="318" y="197" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m2_di" bpmnElement="m2">
+        <di:waypoint x="897" y="85" />
+        <di:waypoint x="897" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m3_di" bpmnElement="m3">
+        <di:waypoint x="990" y="540" />
+        <di:waypoint x="997" y="540" />
+        <di:waypoint x="997" y="85" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m4_di" bpmnElement="m4">
+        <di:waypoint x="1450" y="510" />
+        <di:waypoint x="1492" y="510" />
+        <di:waypoint x="1492" y="1240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m5_di" bpmnElement="m5">
+        <di:waypoint x="1562" y="1240" />
+        <di:waypoint x="1562" y="510" />
+        <di:waypoint x="1605" y="510" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.29.0">
+  <bpmn:collaboration id="Collab_1">
+    <bpmn:participant id="Pool_Top" name="Пациент" />
+    <bpmn:participant id="Pool_Sys" name="Поликлиника (медицинская информационная система)" processRef="Process_1" />
+    <bpmn:participant id="Pool_Bottom" name="Портал электронных услуг" />
+    <bpmn:messageFlow id="m1" name="запись на вакцинацию" sourceRef="Pool_Top" targetRef="Start" />
+    <bpmn:messageFlow id="m2" name="талон и направление" sourceRef="Talon" targetRef="Pool_Top" />
+    <bpmn:messageFlow id="m3" name="явка в назначенное время" sourceRef="Pool_Top" targetRef="Wait" />
+    <bpmn:messageFlow id="m4" sourceRef="Later" targetRef="Pool_Top" />
+    <bpmn:messageFlow id="m5" name="данные сертификата" sourceRef="Cert" targetRef="Pool_Bottom" />
+    <bpmn:messageFlow id="m6" name="ссылка на сертификат" sourceRef="Note" targetRef="Pool_Top" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="L_Cert" name="Реестр вакцинации и сертификатов">
+        <bpmn:flowNodeRef>Reg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Cert</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Note</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_Vac" name="Прививочный кабинет">
+        <bpmn:flowNodeRef>Shot</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Obs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GwReac</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Help</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fix</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GwSec</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Pause</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_Doc" name="Кабинет врача">
+        <bpmn:flowNodeRef>Wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Exam</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GwCon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Med</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndMed</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_Reg" name="Регистратура">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GwVac</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Talon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Later</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndNo</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Обращение пациента">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="md_Start" />
+    </bpmn:startEvent>
+    <bpmn:task id="Check" name="Проверить полис и наличие вакцины">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GwVac" name="Вакцина в наличии?">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Talon" name="Оформить талон и выдать направление">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="Wait" name="Пациент явился">
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="md_Wait" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Exam" name="Провести осмотр и опрос пациента">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GwCon" name="Есть противопоказания?">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Med" name="Оформить медотвод и внести в карту">
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Adm" name="Оформить допуск к вакцинации">
+      <bpmn:incoming>f11</bpmn:incoming>
+      <bpmn:outgoing>f12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Shot" name="Ввести компонент вакцины">
+      <bpmn:incoming>f12</bpmn:incoming>
+      <bpmn:incoming>f20</bpmn:incoming>
+      <bpmn:outgoing>f13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="Obs" name="Наблюдение 30 минут">
+      <bpmn:incoming>f13</bpmn:incoming>
+      <bpmn:outgoing>f14</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="td_Obs" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="GwReac" name="Реакция в норме?">
+      <bpmn:incoming>f14</bpmn:incoming>
+      <bpmn:outgoing>f15</bpmn:outgoing>
+      <bpmn:outgoing>f17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Help" name="Оказать помощь и зафиксировать реакцию">
+      <bpmn:incoming>f15</bpmn:incoming>
+      <bpmn:outgoing>f16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Fix" name="Зафиксировать факт вакцинации">
+      <bpmn:incoming>f16</bpmn:incoming>
+      <bpmn:incoming>f17</bpmn:incoming>
+      <bpmn:outgoing>f18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="GwSec" name="Нужен второй компонент?">
+      <bpmn:incoming>f18</bpmn:incoming>
+      <bpmn:outgoing>f19</bpmn:outgoing>
+      <bpmn:outgoing>f21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="Pause" name="Через 21 день">
+      <bpmn:incoming>f19</bpmn:incoming>
+      <bpmn:outgoing>f20</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="td_Pause" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Reg" name="Передать данные в реестр вакцинированных">
+      <bpmn:incoming>f21</bpmn:incoming>
+      <bpmn:outgoing>f22</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Cert" name="Сформировать сертификат с QR-кодом">
+      <bpmn:incoming>f22</bpmn:incoming>
+      <bpmn:outgoing>f23</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Note" name="Уведомить пациента о сертификате">
+      <bpmn:incoming>f23</bpmn:incoming>
+      <bpmn:outgoing>f24</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="End" name="Сертификат выдан">
+      <bpmn:incoming>f24</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="Later" name="Предложить другую дату записи">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="EndNo" name="Вакцинация не назначена">
+      <bpmn:incoming>f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="EndMed" name="Оформлен медотвод">
+      <bpmn:incoming>f10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="Start" targetRef="Check" />
+    <bpmn:sequenceFlow id="f2" sourceRef="Check" targetRef="GwVac" />
+    <bpmn:sequenceFlow id="f3" name="да" sourceRef="GwVac" targetRef="Talon" />
+    <bpmn:sequenceFlow id="f4" name="нет" sourceRef="GwVac" targetRef="Later" />
+    <bpmn:sequenceFlow id="f6" sourceRef="Talon" targetRef="Wait" />
+    <bpmn:sequenceFlow id="f7" sourceRef="Wait" targetRef="Exam" />
+    <bpmn:sequenceFlow id="f8" sourceRef="Exam" targetRef="GwCon" />
+    <bpmn:sequenceFlow id="f9" name="да" sourceRef="GwCon" targetRef="Med" />
+    <bpmn:sequenceFlow id="f11" name="нет" sourceRef="GwCon" targetRef="Adm" />
+    <bpmn:sequenceFlow id="f10" sourceRef="Med" targetRef="EndMed" />
+    <bpmn:sequenceFlow id="f12" sourceRef="Adm" targetRef="Shot" />
+    <bpmn:sequenceFlow id="f20" sourceRef="Pause" targetRef="Shot" />
+    <bpmn:sequenceFlow id="f13" sourceRef="Shot" targetRef="Obs" />
+    <bpmn:sequenceFlow id="f14" sourceRef="Obs" targetRef="GwReac" />
+    <bpmn:sequenceFlow id="f15" name="нет" sourceRef="GwReac" targetRef="Help" />
+    <bpmn:sequenceFlow id="f17" name="да" sourceRef="GwReac" targetRef="Fix" />
+    <bpmn:sequenceFlow id="f16" sourceRef="Help" targetRef="Fix" />
+    <bpmn:sequenceFlow id="f18" sourceRef="Fix" targetRef="GwSec" />
+    <bpmn:sequenceFlow id="f19" name="да" sourceRef="GwSec" targetRef="Pause" />
+    <bpmn:sequenceFlow id="f21" name="нет" sourceRef="GwSec" targetRef="Reg" />
+    <bpmn:sequenceFlow id="f22" sourceRef="Reg" targetRef="Cert" />
+    <bpmn:sequenceFlow id="f23" sourceRef="Cert" targetRef="Note" />
+    <bpmn:sequenceFlow id="f24" sourceRef="Note" targetRef="End" />
+    <bpmn:sequenceFlow id="f5" sourceRef="Later" targetRef="EndNo" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="D_1">
+    <bpmndi:BPMNPlane id="P_1" bpmnElement="Collab_1">
+      <bpmndi:BPMNShape id="Pool_Top_di" bpmnElement="Pool_Top" isHorizontal="true">
+        <dc:Bounds x="180" y="80" width="1940" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_Sys_di" bpmnElement="Pool_Sys" isHorizontal="true">
+        <dc:Bounds x="180" y="190" width="1940" height="1140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_Cert_di" bpmnElement="L_Cert" isHorizontal="true">
+        <dc:Bounds x="210" y="1090" width="1910" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_Vac_di" bpmnElement="L_Vac" isHorizontal="true">
+        <dc:Bounds x="210" y="790" width="1910" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_Doc_di" bpmnElement="L_Doc" isHorizontal="true">
+        <dc:Bounds x="210" y="490" width="1910" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_Reg_di" bpmnElement="L_Reg" isHorizontal="true">
+        <dc:Bounds x="210" y="190" width="1910" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="300" y="267" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="288" y="303" width="61" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="390" y="245" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwVac_di" bpmnElement="GwVac" isMarkerVisible="true">
+        <dc:Bounds x="610" y="260" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="644" y="207.5" width="52" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Talon_di" bpmnElement="Talon">
+        <dc:Bounds x="710" y="245" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Wait_di" bpmnElement="Wait">
+        <dc:Bounds x="960" y="567" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="937" y="603" width="83" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Exam_di" bpmnElement="Exam">
+        <dc:Bounds x="1050" y="545" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwCon_di" bpmnElement="GwCon" isMarkerVisible="true">
+        <dc:Bounds x="1270" y="560" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1249" y="526" width="101" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Med_di" bpmnElement="Med">
+        <dc:Bounds x="1220" y="680" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Adm_di" bpmnElement="Adm">
+        <dc:Bounds x="1370" y="545" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shot_di" bpmnElement="Shot">
+        <dc:Bounds x="390" y="845" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Obs_di" bpmnElement="Obs">
+        <dc:Bounds x="600" y="867" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="578" y="903" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwReac_di" bpmnElement="GwReac" isMarkerVisible="true">
+        <dc:Bounds x="700" y="860" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="699" y="826" width="52" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Help_di" bpmnElement="Help">
+        <dc:Bounds x="550" y="980" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fix_di" bpmnElement="Fix">
+        <dc:Bounds x="830" y="845" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GwSec_di" bpmnElement="GwSec" isMarkerVisible="true">
+        <dc:Bounds x="1050" y="860" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1039" y="826" width="72" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pause_di" bpmnElement="Pause">
+        <dc:Bounds x="1160" y="957" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1141" y="993" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reg_di" bpmnElement="Reg">
+        <dc:Bounds x="1320" y="1140" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cert_di" bpmnElement="Cert">
+        <dc:Bounds x="1580" y="1140" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Note_di" bpmnElement="Note">
+        <dc:Bounds x="1840" y="1140" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="2040" y="1162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2027" y="1198" width="63" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Later_di" bpmnElement="Later">
+        <dc:Bounds x="555" y="380" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndNo_di" bpmnElement="EndNo">
+        <dc:Bounds x="790" y="402" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="770" y="438" width="77" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndMed_di" bpmnElement="EndMed">
+        <dc:Bounds x="1482" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1472" y="738" width="57" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="336" y="285" />
+        <di:waypoint x="390" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="550" y="285" />
+        <di:waypoint x="610" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="660" y="285" />
+        <di:waypoint x="710" y="285" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="679" y="260" width="13" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="635" y="310" />
+        <di:waypoint x="635" y="380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="642" y="336" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="715" y="420" />
+        <di:waypoint x="790" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="890" y="285" />
+        <di:waypoint x="925" y="285" />
+        <di:waypoint x="925" y="585" />
+        <di:waypoint x="960" y="585" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="996" y="585" />
+        <di:waypoint x="1050" y="585" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="1210" y="585" />
+        <di:waypoint x="1270" y="585" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="1295" y="610" />
+        <di:waypoint x="1295" y="680" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1304" y="645" width="13" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="1380" y="720" />
+        <di:waypoint x="1482" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1320" y="585" />
+        <di:waypoint x="1370" y="585" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1337" y="560" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="1450" y="625" />
+        <di:waypoint x="1450" y="815" />
+        <di:waypoint x="470" y="815" />
+        <di:waypoint x="470" y="845" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="550" y="885" />
+        <di:waypoint x="600" y="885" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="636" y="885" />
+        <di:waypoint x="700" y="885" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <di:waypoint x="725" y="910" />
+        <di:waypoint x="725" y="980" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="732" y="935" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="750" y="1020" />
+        <di:waypoint x="790" y="1020" />
+        <di:waypoint x="790" y="885" />
+        <di:waypoint x="830" y="885" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
+        <di:waypoint x="750" y="885" />
+        <di:waypoint x="830" y="885" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="784" y="860" width="13" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
+        <di:waypoint x="990" y="885" />
+        <di:waypoint x="1050" y="885" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f19_di" bpmnElement="f19">
+        <di:waypoint x="1075" y="910" />
+        <di:waypoint x="1075" y="957" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1084" y="924" width="13" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f20_di" bpmnElement="f20">
+        <di:waypoint x="1178" y="993" />
+        <di:waypoint x="1178" y="1072" />
+        <di:waypoint x="470" y="1072" />
+        <di:waypoint x="470" y="925" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f21_di" bpmnElement="f21">
+        <di:waypoint x="1100" y="885" />
+        <di:waypoint x="1210" y="885" />
+        <di:waypoint x="1210" y="1180" />
+        <di:waypoint x="1320" y="1180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1217" y="1023" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f22_di" bpmnElement="f22">
+        <di:waypoint x="1520" y="1180" />
+        <di:waypoint x="1580" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f23_di" bpmnElement="f23">
+        <di:waypoint x="1780" y="1180" />
+        <di:waypoint x="1840" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f24_di" bpmnElement="f24">
+        <di:waypoint x="2000" y="1180" />
+        <di:waypoint x="2040" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Pool_Bottom_di" bpmnElement="Pool_Bottom" isHorizontal="true">
+        <dc:Bounds x="180" y="1400" width="1940" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="m1_di" bpmnElement="m1">
+        <di:waypoint x="318" y="155" />
+        <di:waypoint x="318" y="267" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="329" y="206" width="62" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m2_di" bpmnElement="m2">
+        <di:waypoint x="800" y="245" />
+        <di:waypoint x="800" y="155" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="806" y="206" width="67" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m3_di" bpmnElement="m3">
+        <di:waypoint x="978" y="155" />
+        <di:waypoint x="978" y="567" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="997" y="351" width="66" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m4_di" bpmnElement="m4">
+        <di:waypoint x="580" y="380" />
+        <di:waypoint x="580" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="569" y="287" width="61" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m5_di" bpmnElement="m5">
+        <di:waypoint x="1680" y="1220" />
+        <di:waypoint x="1680" y="1400" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1687" y="1276" width="66" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m6_di" bpmnElement="m6">
+        <di:waypoint x="1920" y="1140" />
+        <di:waypoint x="1920" y="155" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1930" y="638" width="60" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
